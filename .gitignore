@@ -1,0 +1,8 @@
+.env
+data/samples/*
+data/runs/*
+!data/samples/.gitkeep
+!data/runs/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup Evaluator PoC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Startup Evaluator PoC</h1>
+    <div id="status" class="status">연결 확인 중…</div>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <h2>덱 업로드</h2>
+      <div id="upload-area" class="empty">업로드 영역 (Phase 2에서 구현)</div>
+    </section>
+    <section class="panel">
+      <h2>평가 이력</h2>
+      <div id="history" class="empty">이력이 없습니다.</div>
+    </section>
+  </main>
+  <script type="module">
+    import { getHealth } from "/static/js/api.js";
+    const el = document.getElementById("status");
+    try {
+      const h = await getHealth();
+      el.textContent = h.model + (h.mock ? " · MOCK" : "");
+      if (h.mock) el.classList.add("mock");
+    } catch (e) {
+      el.textContent = "서버 연결 실패";
+      el.classList.add("error");
+    }
+  </script>
+</body>
+</html>

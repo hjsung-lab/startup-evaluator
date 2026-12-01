@@ -1,0 +1,4 @@
+{
+  "mock": true,
+  "message": "MOCK_LLM 고정 응답"
+}
