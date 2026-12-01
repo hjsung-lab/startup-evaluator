@@ -12,7 +12,9 @@ from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = Path(os.getenv("RUNS_DIR", ROOT / "data" / "runs"))
+# Vercel은 /tmp만 쓸 수 있다(인스턴스 간 공유 안 됨, 데모용). 로컬은 data/runs.
+_default_runs = Path("/tmp/runs") if os.getenv("VERCEL") else ROOT / "data" / "runs"
+RUNS_DIR = Path(os.getenv("RUNS_DIR", _default_runs))
 
 MAX_BYTES = 30 * 1024 * 1024
 MAX_PAGES = 100
