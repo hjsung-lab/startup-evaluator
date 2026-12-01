@@ -1,11 +1,11 @@
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from server import llm
+from server import llm, runs
 
 logging.basicConfig(level=logging.INFO)
 
@@ -17,6 +17,37 @@ app = FastAPI(title="Startup Evaluator PoC")
 @app.get("/api/health")
 def health():
     return {"ok": True, "model": llm.get_model(), "mock": llm.is_mock()}
+
+
+@app.post("/api/runs")
+async def create_run(file: UploadFile = File(...), company_name: str = Form(""),
+                     website_url: str = Form("")):
+    # 30MB + 1바이트까지만 읽어 초과 여부를 판단한다
+    data = await file.read(runs.MAX_BYTES + 1)
+    try:
+        meta = runs.create_run(data, file.filename or "deck.pdf", company_name, website_url)
+    except runs.UploadError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"run_id": meta["run_id"], "page_count": meta["page_count"]}
+
+
+@app.get("/api/runs/{run_id}")
+def get_run(run_id: str):
+    try:
+        return runs.read_meta(run_id)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="해당 run을 찾을 수 없습니다.")
+
+
+@app.get("/api/runs/{run_id}/deck.pdf")
+def get_deck(run_id: str):
+    try:
+        path = runs.run_dir(run_id) / "deck.pdf"
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="해당 run을 찾을 수 없습니다.")
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="덱 파일이 없습니다.")
+    return FileResponse(path, media_type="application/pdf")
 
 
 @app.get("/")

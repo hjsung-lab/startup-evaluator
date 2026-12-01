@@ -19,15 +19,18 @@
     </div>
     <section class="panel">
       <h2>덱 업로드</h2>
-      <div id="upload-area" class="empty">업로드 영역 (Phase 2에서 구현)</div>
+      <div id="upload-area"></div>
     </section>
     <section class="panel">
       <h2>평가 이력</h2>
       <div id="history" class="empty">이력이 없습니다.</div>
     </section>
   </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script type="module">
     import { getHealth } from "/static/js/api.js";
+    import { initUpload } from "/static/js/upload.js";
+    initUpload({ root: document.getElementById("upload-area"), historyEl: document.getElementById("history") });
     const el = document.getElementById("status");
     try {
       const h = await getHealth();

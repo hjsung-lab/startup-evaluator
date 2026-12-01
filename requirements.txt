@@ -5,3 +5,5 @@ anthropic
 pydantic
 python-dotenv
 pytest
+pypdf
+httpx
