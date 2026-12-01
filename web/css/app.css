@@ -1,31 +1,94 @@
+/* 디자인 토큰: notion-remix.html 기준 (Notion 스타일). 한글은 Pretendard로 표시 */
 :root {
-  --bg: #fff;
-  --fg: #1f2328;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --panel: #f9fafb;
-  --accent: #2563eb;
+  --bg: #ffffff;
+  --surface: #f9f9f8;
+  --raised: #efefee;
+  --text: #000000;
+  --muted: #31302e;
+  --muted-2: #615d59;
+  --border: #e0e0e0;
+  --primary: #0075de;
+  --primary-dark: #005bab;
+  --primary-tint: #f2f9ff;
+  --danger: #f64932;
+  --font: Inter, Pretendard, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r-btn: 4px;
+  --r-input: 5px;
+  --r-card: 8px;
+  --shadow-card: rgba(0,0,0,.01) 0 .175px 1.041px, rgba(0,0,0,.02) 0 .8px 2.925px,
+                 rgba(0,0,0,.027) 0 2.025px 7.847px, rgba(0,0,0,.04) 0 4px 18px;
+  --s8: 8px; --s12: 12px; --s16: 16px; --s24: 24px; --s32: 32px; --s48: 48px;
 }
 * { box-sizing: border-box; }
+html { background: var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
-  font-family: Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
   line-height: 1.5;
 }
+
+/* 상단 내비게이션 */
 .topbar {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 24px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s16);
+  max-width: 1040px; margin: 0 auto; padding: var(--s16) var(--s24);
+  border-bottom: 1px solid var(--border);
 }
-.topbar h1 { margin: 0; font-size: 18px; font-weight: 600; }
-.status { font-size: 13px; color: var(--muted); }
-.status.mock { color: var(--accent); }
-.status.error { color: #b91c1c; }
-.container { max-width: 960px; margin: 24px auto; padding: 0 24px; display: grid; gap: 20px; }
-.panel { border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; }
-.panel h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .logo { width: 24px; height: 24px; border-radius: var(--r-btn); background: var(--primary); flex: none; }
+.brand h1 { margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 상태 배지 (eyebrow pill) */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; color: var(--muted);
+}
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-2); }
+.status.ok::before { background: var(--primary); }
+.status.mock { color: var(--primary-dark); background: var(--primary-tint); border-color: var(--primary); }
+.status.mock::before { background: var(--primary); }
+.status.error { color: var(--danger); border-color: var(--danger); }
+.status.error::before { background: var(--danger); }
+
+/* 본문 */
+.container {
+  max-width: 1040px; margin: 0 auto; padding: var(--s48) var(--s24);
+  display: grid; gap: var(--s24);
+}
+.page-title { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 700; line-height: 1.1; }
+.page-sub { margin: var(--s8) 0 0; color: var(--muted-2); font-size: 16px; max-width: 60ch; }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+  padding: var(--s24); box-shadow: var(--shadow-card);
+}
+.panel h2 { margin: 0 0 var(--s12); font-size: 22px; font-weight: 700; line-height: 1.27; }
 .empty {
-  background: var(--panel); border: 1px dashed var(--line); border-radius: 4px;
-  padding: 32px; text-align: center; color: var(--muted); font-size: 14px;
+  background: var(--bg); border: 1px dashed var(--border); border-radius: var(--r-input);
+  padding: var(--s32); text-align: center; color: var(--muted-2); font-size: 14px;
+}
+
+/* 공통 버튼·입력 (이후 Phase에서 사용) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: var(--r-btn); padding: 10px var(--s16);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: var(--raised); }
+.input {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: var(--r-input); padding: var(--s8) var(--s12); font: inherit; font-size: 14px; min-height: 40px;
+}
+.input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,117,222,.25); }
+code, pre { font-family: var(--font-code); font-size: 13px; }
+
+@media (max-width: 560px) {
+  .topbar, .container { padding-inline: var(--s16); }
 }

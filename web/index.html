@@ -9,10 +9,14 @@
 </head>
 <body>
   <header class="topbar">
-    <h1>Startup Evaluator PoC</h1>
+    <div class="brand"><span class="logo" aria-hidden="true"></span><h1>Startup Evaluator PoC</h1></div>
     <div id="status" class="status">연결 확인 중…</div>
   </header>
   <main class="container">
+    <div>
+      <h2 class="page-title">스타트업 IR 덱을 올려 1차 평가를 받아보세요</h2>
+      <p class="page-sub">사업성과 기술성을 항목별 점수, 근거 페이지, 확신도, 후속 질문과 함께 정리합니다.</p>
+    </div>
     <section class="panel">
       <h2>덱 업로드</h2>
       <div id="upload-area" class="empty">업로드 영역 (Phase 2에서 구현)</div>
@@ -28,7 +32,7 @@
     try {
       const h = await getHealth();
       el.textContent = h.model + (h.mock ? " · MOCK" : "");
-      if (h.mock) el.classList.add("mock");
+      el.classList.add(h.mock ? "mock" : "ok");
     } catch (e) {
       el.textContent = "서버 연결 실패";
       el.classList.add("error");
