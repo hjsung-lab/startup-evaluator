@@ -1,0 +1,221 @@
+{
+  "id": "vc",
+  "name": "투자 심사형",
+  "sections": [
+    {
+      "id": "business",
+      "name": "사업성",
+      "weight": 0.5,
+      "items": [
+        {
+          "id": "market",
+          "name": "시장성",
+          "category": "business",
+          "weight": 15,
+          "question": "시장 규모와 성장성이 충분하고, 산출 근거가 타당한가?",
+          "anchors": {
+            "1": "시장 규모 근거 없음",
+            "3": "TAM·SAM 제시, 산출 논리 일부",
+            "5": "바텀업 산출, 출처 명확, 성장률 제시"
+          },
+          "uses_fields": [
+            "market"
+          ]
+        },
+        {
+          "id": "problem_fit",
+          "name": "문제-해결 적합성",
+          "category": "business",
+          "weight": 10,
+          "question": "해결하려는 문제가 명확하고 검증되었으며, 솔루션이 그 문제를 직접 해결하는가?",
+          "anchors": {
+            "1": "문제가 모호",
+            "3": "고객·문제 명확, 해결 연결 약함",
+            "5": "고객 인터뷰·데이터로 검증된 문제와 직접 해결"
+          },
+          "uses_fields": [
+            "problem",
+            "solution"
+          ]
+        },
+        {
+          "id": "business_model",
+          "name": "비즈니스 모델",
+          "category": "business",
+          "weight": 15,
+          "question": "수익 구조가 명확하고 단위 경제성이 설득력 있는가?",
+          "anchors": {
+            "1": "수익 방식 불명",
+            "3": "수익원·가격 제시",
+            "5": "단위 경제성(CAC·LTV·마진) 수치 제시"
+          },
+          "uses_fields": [
+            "business_model"
+          ]
+        },
+        {
+          "id": "traction",
+          "name": "트랙션",
+          "category": "business",
+          "weight": 15,
+          "question": "시장이 이 제품에 반응했다는 실제 성과가 있는가?",
+          "anchors": {
+            "1": "성과 없음",
+            "3": "PoC·LOI·무료 사용자",
+            "5": "유료 고객·반복 매출·성장률"
+          },
+          "uses_fields": [
+            "traction"
+          ]
+        },
+        {
+          "id": "competition",
+          "name": "경쟁 우위",
+          "category": "business",
+          "weight": 10,
+          "question": "경쟁 환경을 이해하고 있으며, 지속 가능한 차별화·진입장벽이 있는가?",
+          "anchors": {
+            "1": "경쟁사 언급 없음 또는 \"경쟁 없음\"",
+            "3": "경쟁사 비교표",
+            "5": "모방 어려운 진입장벽(데이터·네트워크·규제·IP) 근거"
+          },
+          "uses_fields": [
+            "competition"
+          ]
+        },
+        {
+          "id": "team",
+          "name": "팀",
+          "category": "business",
+          "weight": 20,
+          "question": "문제를 해결하기에 적합한 역량과 경험을 갖춘 팀인가?",
+          "anchors": {
+            "1": "핵심 역할 공백",
+            "3": "핵심 역할 충원, 관련 경력 일부",
+            "5": "도메인·기술·사업 경험 모두 갖춤, 이전 성과"
+          },
+          "uses_fields": [
+            "team"
+          ]
+        },
+        {
+          "id": "finance",
+          "name": "재무·자금 계획",
+          "category": "business",
+          "weight": 15,
+          "question": "투자금 사용 계획이 구체적이고 마일스톤과 연결되는가?",
+          "anchors": {
+            "1": "투자금 사용처 없음",
+            "3": "사용처·규모 제시",
+            "5": "마일스톤과 연결된 사용 계획, 런웨이 제시"
+          },
+          "uses_fields": [
+            "finance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "기술성",
+      "weight": 0.5,
+      "items": [
+        {
+          "id": "trl",
+          "name": "기술 성숙도(TRL)",
+          "category": "technology",
+          "weight": 20,
+          "question": "기술이 어느 개발 단계에 있으며 그 단계를 입증하는 근거가 있는가?",
+          "anchors": {
+            "1": "아이디어·개념(TRL 1~3)",
+            "3": "시제품·실험실 검증(TRL 4~6)",
+            "5": "실환경 실증·상용화(TRL 7~9)"
+          },
+          "uses_fields": [
+            "technology"
+          ]
+        },
+        {
+          "id": "differentiation",
+          "name": "차별성·독창성",
+          "category": "technology",
+          "weight": 20,
+          "question": "기존 기술 대비 차별점과 독창성이 있는가?",
+          "anchors": {
+            "1": "범용 기술 조합",
+            "3": "기존 대비 개선점 제시",
+            "5": "정량적 성능 우위 근거"
+          },
+          "uses_fields": [
+            "technology",
+            "competition"
+          ]
+        },
+        {
+          "id": "feasibility",
+          "name": "구현 가능성",
+          "category": "technology",
+          "weight": 15,
+          "question": "핵심 기술을 실제로 구현할 수 있다는 근거가 있는가?",
+          "anchors": {
+            "1": "핵심 기술 실현 근거 없음",
+            "3": "개발 계획·일부 결과",
+            "5": "작동하는 제품·데모·성능 지표"
+          },
+          "uses_fields": [
+            "technology",
+            "solution"
+          ]
+        },
+        {
+          "id": "ip",
+          "name": "지식재산",
+          "category": "technology",
+          "weight": 15,
+          "question": "핵심 기술이 지식재산으로 보호되거나 보호 전략이 있는가?",
+          "anchors": {
+            "1": "IP 언급 없음",
+            "3": "특허 출원",
+            "5": "핵심 기술 특허 등록, IP 전략"
+          },
+          "uses_fields": [
+            "ip"
+          ]
+        },
+        {
+          "id": "tech_team",
+          "name": "기술팀 역량",
+          "category": "technology",
+          "weight": 15,
+          "question": "핵심 기술을 개발·운영할 기술 인력의 역량이 충분한가?",
+          "anchors": {
+            "1": "기술 인력 불명",
+            "3": "관련 전공·경력",
+            "5": "핵심 기술 분야 전문가·논문·개발 실적"
+          },
+          "uses_fields": [
+            "team",
+            "technology"
+          ]
+        },
+        {
+          "id": "scalability",
+          "name": "확장성",
+          "category": "technology",
+          "weight": 15,
+          "question": "기술·제품이 다른 고객·시장으로 확장 가능한 구조인가?",
+          "anchors": {
+            "1": "특정 고객 맞춤형",
+            "3": "다른 고객·시장 확장 계획",
+            "5": "플랫폼화·해외 확장 근거"
+          },
+          "uses_fields": [
+            "solution",
+            "market",
+            "technology"
+          ]
+        }
+      ]
+    }
+  ]
+}

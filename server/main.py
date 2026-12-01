@@ -5,7 +5,9 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from server import extract, llm, runs
+from pydantic import BaseModel
+
+from server import evaluate, extract, llm, runs
 
 logging.basicConfig(level=logging.INFO)
 
@@ -64,6 +66,57 @@ def get_extraction(run_id: str):
         raise HTTPException(status_code=404, detail="해당 run을 찾을 수 없습니다.")
     if not path.exists():
         raise HTTPException(status_code=404, detail="아직 추출 결과가 없습니다.")
+    return FileResponse(path, media_type="application/json")
+
+
+class EvaluateRequest(BaseModel):
+    rubric_id: str
+    weights_override: dict | None = None
+
+
+@app.get("/api/rubrics")
+def get_rubrics():
+    return evaluate.list_rubrics()
+
+
+@app.post("/api/runs/{run_id}/evaluate")
+def run_evaluate(run_id: str, req: EvaluateRequest):
+    try:
+        meta = runs.read_meta(run_id)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="해당 run을 찾을 수 없습니다.")
+    try:
+        evaluate.load_rubric(req.rubric_id)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="알 수 없는 평가표입니다.")
+    if not (runs.run_dir(run_id) / "extraction.json").exists():
+        raise HTTPException(status_code=400, detail="먼저 정보 추출을 실행하세요.")
+
+    def progress(stage, done, total):
+        runs.write_meta(run_id, {**meta, "status": "evaluating", "progress": {"stage": stage, "done": done, "total": total}})
+
+    progress("scoring", 0, 1)
+    try:
+        result = evaluate.evaluate_run(run_id, req.rubric_id, req.weights_override, progress)
+    except Exception as e:
+        logging.getLogger("evaluate").exception("평가 실패 run=%s", run_id)
+        runs.write_meta(run_id, {**meta, "status": "evaluate_failed", "error": str(e)[:500]})
+        raise HTTPException(status_code=502, detail=f"평가에 실패했습니다: {str(e)[:300]}")
+    runs.write_meta(run_id, {**meta, "status": "evaluated", "progress": None, "error": None,
+                             "rubric_id": req.rubric_id, "overall_score": result["overall"]["score"],
+                             "eval_usage": result["usage"]})
+    return result
+
+
+@app.get("/api/runs/{run_id}/evaluation")
+def get_evaluation(run_id: str, rubric_id: str | None = None):
+    try:
+        d = runs.run_dir(run_id)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="해당 run을 찾을 수 없습니다.")
+    path = d / (f"evaluation_{rubric_id}.json" if rubric_id and rubric_id.isalnum() else "evaluation.json")
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="아직 평가 결과가 없습니다.")
     return FileResponse(path, media_type="application/json")
 
 

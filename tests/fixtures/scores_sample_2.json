@@ -1,0 +1,245 @@
+{
+  "items": [
+    {
+      "item_id": "market",
+      "score": 4,
+      "status": "scored",
+      "rationale": "시장성 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "시장 규모 5,000억 원"
+        }
+      ],
+      "confidence": "low",
+      "follow_up_questions": [
+        "시장성을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "problem_fit",
+      "score": 3,
+      "status": "scored",
+      "rationale": "문제-해결 적합성 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "덱 1건당 검토 2시간"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "문제-해결 적합성을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "business_model",
+      "score": 3,
+      "status": "scored",
+      "rationale": "비즈니스 모델 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "월 50만 원"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "비즈니스 모델을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "traction",
+      "score": 2,
+      "status": "scored",
+      "rationale": "트랙션 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "VC 2곳 PoC 협의"
+        }
+      ],
+      "confidence": "low",
+      "follow_up_questions": [
+        "트랙션을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "competition",
+      "score": 3,
+      "status": "scored",
+      "rationale": "경쟁 우위 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "근거 기반 평가"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "경쟁 우위을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "team",
+      "score": 4,
+      "status": "scored",
+      "rationale": "팀 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "VC 심사역 5년 경력"
+        }
+      ],
+      "confidence": "low",
+      "follow_up_questions": [
+        "팀을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "finance",
+      "score": 3,
+      "status": "scored",
+      "rationale": "재무·자금 계획 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "투자 요청 3억 원"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "재무·자금 계획을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "trl",
+      "score": 3,
+      "status": "scored",
+      "rationale": "기술 성숙도(TRL) 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "프로토타입 완료"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "기술 성숙도(TRL)을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "differentiation",
+      "score": 3,
+      "status": "scored",
+      "rationale": "차별성·독창성 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "근거 기반 평가"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "차별성·독창성을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "feasibility",
+      "score": 3,
+      "status": "scored",
+      "rationale": "구현 가능성 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "프로토타입 완료"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "구현 가능성을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "ip",
+      "score": null,
+      "status": "insufficient_info",
+      "rationale": "덱에 관련 내용이 없어 평가할 수 없습니다. 점수를 깎지 않고 정보 부족으로 표시합니다.",
+      "evidence": [],
+      "confidence": "low",
+      "follow_up_questions": [
+        "보유한 특허나 출원 계획이 있습니까?"
+      ]
+    },
+    {
+      "item_id": "tech_team",
+      "score": 3,
+      "status": "scored",
+      "rationale": "기술팀 역량 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 3,
+          "quote": "CTO 김철수"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "기술팀 역량을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    },
+    {
+      "item_id": "scalability",
+      "score": 3,
+      "status": "scored",
+      "rationale": "확장성 항목은 덱의 제시 수준이 기준 3점에 가깝습니다. (MOCK 응답, 회차 2)",
+      "evidence": [
+        {
+          "page": 2,
+          "quote": "업로드만 하면 자동 평가"
+        }
+      ],
+      "confidence": "medium",
+      "follow_up_questions": [
+        "확장성을(를) 뒷받침하는 추가 자료가 있습니까?"
+      ]
+    }
+  ],
+  "strengths": [
+    "VC 심사역 출신 창업자의 도메인 이해",
+    "근거 페이지를 함께 제시하는 차별화된 접근",
+    "프로토타입이 이미 완성됨"
+  ],
+  "risks": [
+    "시장 규모 산출 근거가 없음",
+    "유료 고객·매출 등 트랙션 부재",
+    "특허 등 지식재산 정보가 없음"
+  ],
+  "claims": [
+    {
+      "text": "국내 최초 AI 기반 IR 덱 평가 서비스",
+      "page": 1,
+      "verdict": "needs_external_check",
+      "reason": "비교 대상과 출처가 덱에 없어 외부 확인이 필요합니다."
+    },
+    {
+      "text": "덱 검토 시간 2시간에서 10분으로 단축",
+      "page": 2,
+      "verdict": "unsupported",
+      "reason": "측정 방법과 표본이 덱에 제시되지 않았습니다."
+    },
+    {
+      "text": "국내 시장 규모 5,000억 원",
+      "page": 2,
+      "verdict": "needs_external_check",
+      "reason": "수치는 있으나 출처가 없어 외부 확인이 필요합니다."
+    }
+  ],
+  "interview_questions": [
+    "시장 규모 5,000억 원은 어떻게 산출했습니까?",
+    "PoC 협의 중인 VC 2곳의 진행 상황은?",
+    "덱 검토 시간 단축 효과를 어떻게 측정했습니까?",
+    "경쟁 서비스 대비 정량적 우위는?",
+    "투자금 3억 원의 마일스톤별 사용 계획은?",
+    "특허 출원 계획이 있습니까?"
+  ]
+}

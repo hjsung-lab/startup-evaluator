@@ -174,3 +174,56 @@ def iter_pages(ex: Extraction):
             for v in obj:
                 yield from walk(v)
     yield from walk(ex)
+
+
+# ---------------- 2단계: 채점 출력 스키마 (tool: record_scores) ----------------
+from typing import Literal
+
+from pydantic import Field
+
+
+class Evidence(BaseModel):
+    page: int
+    quote: str
+
+
+class ItemScore(BaseModel):
+    item_id: str
+    score: int | None = Field(ge=1, le=5)
+    status: Literal["scored", "insufficient_info"]
+    rationale: str
+    evidence: list[Evidence]
+    confidence: Literal["high", "medium", "low"]
+    follow_up_questions: list[str]
+
+    @model_validator(mode="after")
+    def _consistent(self):
+        if self.status == "insufficient_info":
+            self.score = None
+        elif self.score is None:
+            raise ValueError(f"{self.item_id}: status=scored인데 score가 null입니다. 근거를 댈 수 없으면 insufficient_info로 표시하세요.")
+        return self
+
+
+class ClaimVerdict(BaseModel):
+    text: str
+    page: int
+    verdict: Literal["supported", "unsupported", "needs_external_check"]
+    reason: str
+
+
+class ScoreOutput(BaseModel):
+    items: list[ItemScore]
+    strengths: list[str] = Field(min_length=3, max_length=3)
+    risks: list[str] = Field(min_length=3, max_length=3)
+    claims: list[ClaimVerdict]
+    interview_questions: list[str] = Field(min_length=5, max_length=10)
+
+
+def score_json_schema(item_ids: list[str]) -> dict:
+    """tool input_schema. item_id를 평가표의 항목 id로 제한한다."""
+    schema = ScoreOutput.model_json_schema()
+    out = _inline_refs(schema, schema.get("$defs", {}))
+    out.pop("title", None)
+    out["properties"]["items"]["items"]["properties"]["item_id"] = {"type": "string", "enum": item_ids}
+    return out
