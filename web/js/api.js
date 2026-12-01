@@ -4,6 +4,13 @@ export async function getHealth() {
   return res.json();
 }
 
+export async function runExtract(runId) {
+  const res = await fetch(`/api/runs/${runId}/extract`, { method: "POST" });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.detail || `추출 실패 (HTTP ${res.status})`);
+  return body;
+}
+
 // 업로드는 진행률 표시를 위해 XMLHttpRequest를 쓴다.
 export function uploadDeck(file, { company_name = "", website_url = "" } = {}, onProgress) {
   return new Promise((resolve, reject) => {

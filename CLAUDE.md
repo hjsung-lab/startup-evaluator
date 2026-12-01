@@ -27,7 +27,7 @@ HTML 웹 리포트로 보여주는 1차 심사 보조 도구.
   - 평가용 모델은 `.env`의 `EVAL_MODEL`로 설정 (기본값 `claude-sonnet-5-5`).
 - LLM 호출: `anthropic` Python SDK.
   - PDF는 Messages API의 document 콘텐츠 블록(base64, application/pdf)으로 그대로 넣는다. 텍스트만 뽑아 넣지 않는다 (덱은 도표·이미지 비중이 크다).
-  - 구조화된 출력은 JSON Schema를 가진 tool을 정의하고 tool_choice로 강제해서 받는다.
+  - 구조화된 출력은 JSON Schema를 가진 tool을 정의해서 받는다. 단 Sonnet 5.5는 tool_choice `any`/`tool` 강제가 400이므로 `tool_choice=auto` + 시스템 프롬프트로 도구 호출을 요구하고, tool_use가 없으면 재시도하며, Pydantic 검증으로 확인한다(`llm.call_llm(force_tool=...)`). 스키마가 커서 `strict: true`는 쓰지 않는다(union 16개 제한).
   - SDK 사용법이 확실하지 않으면 추측하지 말고 공식 문서(https://docs.claude.com)를 확인하거나 나에게 묻는다.
 - 저장: PoC 단계는 DB 없이 `data/runs/{run_id}/` 아래 JSON 파일 + 브라우저 localStorage(이력 목록).
 - 실행: `uvicorn server.main:app --reload` 하나로 http://localhost:8000 에서 전체가 열려야 한다.

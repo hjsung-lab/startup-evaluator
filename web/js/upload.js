@@ -1,4 +1,5 @@
-import { uploadDeck } from "./api.js";
+import { uploadDeck, runExtract } from "./api.js";
+import { renderExtraction } from "./extraction.js";
 import { loadDeck, renderThumbnails } from "./pdfviewer.js";
 
 const MAX_BYTES = 30 * 1024 * 1024;
@@ -19,6 +20,10 @@ function saveHistory(list) {
   } catch {
     /* 저장 불가 환경(시크릿 모드 등)에서는 무시 */
   }
+}
+
+function setHistoryStatus(runId, status) {
+  saveHistory(loadHistory().map((r) => (r.run_id === runId ? { ...r, status } : r)));
 }
 
 function addHistory(entry) {
@@ -78,6 +83,11 @@ export function initUpload({ root, historyEl }) {
     <div id="preview" hidden>
       <h3 class="preview-title">업로드한 덱 <span id="pcount"></span></h3>
       <div id="thumbs"></div>
+      <div class="extract-bar">
+        <button type="button" class="btn btn-primary" id="extract-btn">추출 시작</button>
+        <span class="msg" id="extract-msg" role="status"></span>
+      </div>
+      <div id="extraction"></div>
     </div>`;
 
   const dz = root.querySelector("#dz");
@@ -91,12 +101,36 @@ export function initUpload({ root, historyEl }) {
     msg.classList.toggle("error", isError);
   };
 
+  let currentRun = null;
+  const extractBtn = root.querySelector("#extract-btn");
+  const extractMsg = root.querySelector("#extract-msg");
+  extractBtn.addEventListener("click", async () => {
+    if (!currentRun) return;
+    extractBtn.disabled = true;
+    extractMsg.classList.remove("error");
+    extractMsg.textContent = "추출 중… 덱 길이에 따라 1~2분 걸릴 수 있습니다.";
+    try {
+      const result = await runExtract(currentRun);
+      setHistoryStatus(currentRun, "extracted");
+      renderHistory(historyEl);
+      extractMsg.textContent = "추출 완료";
+      renderExtraction(root.querySelector("#extraction"), result);
+    } catch (e) {
+      extractMsg.classList.add("error");
+      extractMsg.textContent = e.message;
+    } finally {
+      extractBtn.disabled = false;
+    }
+  });
+
   async function handle(file) {
     setMsg("");
     const err = checkFile(file);
     if (err) return setMsg(err);
 
     root.querySelector("#preview").hidden = true;
+    root.querySelector("#extraction").innerHTML = "";
+    extractMsg.textContent = "";
     progress.hidden = false;
     bar.style.width = "0%";
     setMsg("업로드 중…", false);
@@ -114,6 +148,7 @@ export function initUpload({ root, historyEl }) {
         status: "uploaded",
         page_count: res.page_count,
       });
+      currentRun = res.run_id;
       renderHistory(historyEl);
       setMsg("업로드 완료. 페이지를 클릭하면 크게 볼 수 있습니다.", false);
 

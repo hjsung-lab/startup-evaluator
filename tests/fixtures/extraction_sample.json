@@ -1,0 +1,359 @@
+{
+  "company": {
+    "name": {
+      "value": "샘플테크",
+      "pages": [
+        1
+      ],
+      "quote": "Sample Deck - Page 1",
+      "found": true
+    },
+    "one_liner": {
+      "value": "AI로 IR 덱을 평가하는 심사 보조 서비스",
+      "pages": [
+        1
+      ],
+      "quote": "AI 기반 IR 덱 평가",
+      "found": true
+    },
+    "founded_year": {
+      "value": "2024",
+      "pages": [
+        3
+      ],
+      "quote": "2024년 설립",
+      "found": true
+    },
+    "stage": {
+      "value": "시드",
+      "pages": [
+        3
+      ],
+      "quote": "Seed 라운드 진행 중",
+      "found": true
+    },
+    "industry": {
+      "value": "B2B SaaS / 핀테크",
+      "pages": [
+        2
+      ],
+      "quote": "스타트업 투자 심사 시장",
+      "found": true
+    }
+  },
+  "team": {
+    "founders": [
+      {
+        "name": {
+          "value": "홍길동",
+          "pages": [
+            3
+          ],
+          "quote": "CEO 홍길동",
+          "found": true
+        },
+        "role": {
+          "value": "CEO",
+          "pages": [
+            3
+          ],
+          "quote": "CEO 홍길동",
+          "found": true
+        },
+        "background": {
+          "value": "전 VC 심사역 5년",
+          "pages": [
+            3
+          ],
+          "quote": "VC 심사역 5년 경력",
+          "found": true
+        }
+      },
+      {
+        "name": {
+          "value": "김철수",
+          "pages": [
+            3
+          ],
+          "quote": "CTO 김철수",
+          "found": true
+        },
+        "role": {
+          "value": "CTO",
+          "pages": [
+            3
+          ],
+          "quote": "CTO 김철수",
+          "found": true
+        },
+        "background": {
+          "value": null,
+          "pages": [],
+          "quote": null,
+          "found": false
+        }
+      }
+    ],
+    "headcount": {
+      "value": "6명",
+      "pages": [
+        3
+      ],
+      "quote": "팀 6명",
+      "found": true
+    },
+    "key_hires": {
+      "value": [],
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "problem": {
+    "statement": {
+      "value": "심사역이 덱 한 건을 검토하는 데 평균 2시간이 걸린다",
+      "pages": [
+        2
+      ],
+      "quote": "덱 1건당 검토 2시간",
+      "found": true
+    },
+    "target_customer": {
+      "value": "VC·AC 심사역",
+      "pages": [
+        2
+      ],
+      "quote": "VC/AC 심사역",
+      "found": true
+    }
+  },
+  "solution": {
+    "description": {
+      "value": "덱 PDF를 올리면 항목별 점수와 근거를 자동 생성",
+      "pages": [
+        2
+      ],
+      "quote": "업로드만 하면 자동 평가",
+      "found": true
+    },
+    "key_features": {
+      "value": [
+        "항목별 점수",
+        "근거 페이지 링크",
+        "후속 질문 생성"
+      ],
+      "pages": [
+        2
+      ],
+      "quote": "점수·근거·질문 제공",
+      "found": true
+    }
+  },
+  "market": {
+    "tam": {
+      "value": "국내 5,000억 원",
+      "pages": [
+        2
+      ],
+      "quote": "시장 규모 5,000억 원",
+      "found": true
+    },
+    "sam": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "som": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "calc_method": {
+      "value": "없음",
+      "pages": [
+        2
+      ],
+      "quote": "시장 규모 5,000억 원",
+      "found": true
+    },
+    "sources": {
+      "value": [],
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "business_model": {
+    "revenue_streams": {
+      "value": [
+        "구독료"
+      ],
+      "pages": [
+        3
+      ],
+      "quote": "월 구독 모델",
+      "found": true
+    },
+    "pricing": {
+      "value": "월 50만 원",
+      "pages": [
+        3
+      ],
+      "quote": "월 50만 원",
+      "found": true
+    },
+    "unit_economics": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "traction": {
+    "revenue": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "customers": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "users": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "pilots_loi": {
+      "value": "VC 2곳과 PoC 협의 중",
+      "pages": [
+        3
+      ],
+      "quote": "VC 2곳 PoC 협의",
+      "found": true
+    },
+    "growth_rate": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "partnerships": {
+      "value": [],
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "competition": {
+    "competitors": {
+      "value": [],
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "differentiation": {
+      "value": "근거 페이지와 확신도를 함께 제시",
+      "pages": [
+        2
+      ],
+      "quote": "근거 기반 평가",
+      "found": true
+    }
+  },
+  "technology": {
+    "core_tech": {
+      "value": "LLM 기반 문서 이해",
+      "pages": [
+        2
+      ],
+      "quote": "LLM 문서 이해",
+      "found": true
+    },
+    "tech_stack": {
+      "value": [],
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "trl_evidence": {
+      "value": "프로토타입 개발 완료",
+      "pages": [
+        3
+      ],
+      "quote": "프로토타입 완료",
+      "found": true
+    },
+    "data_assets": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "ip": {
+    "patents": [],
+    "other_ip": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "finance": {
+    "funding_history": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    },
+    "ask_amount": {
+      "value": "3억 원",
+      "pages": [
+        3
+      ],
+      "quote": "투자 요청 3억 원",
+      "found": true
+    },
+    "use_of_funds": {
+      "value": "개발 인력 충원",
+      "pages": [
+        3
+      ],
+      "quote": "개발 인력 충원",
+      "found": true
+    },
+    "runway": {
+      "value": null,
+      "pages": [],
+      "quote": null,
+      "found": false
+    }
+  },
+  "claims": [
+    {
+      "text": "국내 최초 AI 기반 IR 덱 평가 서비스",
+      "page": 1,
+      "has_number": false,
+      "has_source": false
+    },
+    {
+      "text": "덱 검토 시간 2시간에서 10분으로 단축",
+      "page": 2,
+      "has_number": true,
+      "has_source": false
+    },
+    {
+      "text": "국내 시장 규모 5,000억 원",
+      "page": 2,
+      "has_number": true,
+      "has_source": false
+    }
+  ]
+}
